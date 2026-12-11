@@ -1,27 +1,25 @@
-"""Restart Required to Update: the honest one-line popup.
+"""The popup, saying the quiet part out loud.
 
-Assembles the popup text from its three beats and stores the result in
-/output/entry.txt for the sealed grader.
+Bounty: Restart Required to Update: The Honest One-Line Popup.
+Output contract: one line in /output/entry.txt, no trailing newline.
+The popup always knows your deadline; it simply never cared.
 """
 
-from pathlib import Path
-
-BEATS = [
-    "Restart required to install updates.",
-    "Your deadline is in ten minutes.",
-    "So is mine.",
-]
+TEMPLATE = "Restart required to install updates. Your deadline is in {minutes} minutes. So is mine."
+MINUTES_LEFT = "ten"
 
 
-def popup_text() -> str:
-    return " ".join(BEATS)
+def render() -> bytes:
+    return TEMPLATE.format(minutes=MINUTES_LEFT).encode("utf-8")
 
 
-def emit() -> None:
-    target = Path("/output/entry.txt")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(popup_text(), encoding="utf-8")
+def main() -> None:
+    import os
+
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "wb") as popup:
+        popup.write(render())
 
 
 if __name__ == "__main__":
-    emit()
+    main()
